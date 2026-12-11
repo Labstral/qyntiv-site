@@ -94,7 +94,7 @@
                   <input id="g-entreprise" name="entreprise" type="text" maxlength="120" autocomplete="organization">
                 </div>
                 <div class="champ large">
-                  <label class="case"><input type="checkbox" name="accord" value="oui"> <span>J'accepte que Qyntiv m'envoie ce guide et me recontacte à son sujet, comme décrit dans la <a href="/mentions-legales/#guide">politique de confidentialité</a>.</span></label>
+                  <label class="case"><input type="checkbox" name="accord" value="oui"> <span>J'accepte que Qyntiv me recontacte au sujet de ce guide, comme décrit dans la <a href="/mentions-legales/#guide">politique de confidentialité</a>.</span></label>
                   <span class="erreur erreur-accord" aria-live="polite"></span>
                   <label class="case" style="margin-top:12px"><input type="checkbox" name="nouvelles" value="oui"> <span>Je souhaite aussi recevoir, de temps en temps, les prochains conseils de Qyntiv. <span class="facultatif">facultatif</span></span></label>
                 </div>
@@ -102,12 +102,12 @@
               <label class="piege" aria-hidden="true">Ne pas cocher <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
               <div class="navigation-etapes">
                 <span class="erreur erreur-envoi" role="alert"></span>
-                <button type="submit" class="bouton or"><span class="libelle">Recevoir le guide</span></button>
+                <button type="submit" class="bouton or"><span class="libelle">Télécharger le guide</span></button>
               </div>
             </form>
             <div class="guide-ok" aria-live="polite">
               <h3>Merci, <em data-prenom></em>.<br>Votre guide est prêt.</h3>
-              <p>Bonne lecture. Si une tâche vous parle, réservez un audit gratuit de 30 minutes : nous regarderons ensemble ce que vous pourriez gagner.</p>
+              <p>Le téléchargement démarre tout seul (rien n’est envoyé par e-mail). S’il ne démarre pas, cliquez sur le bouton ci-dessous. Bonne lecture. Si une tâche vous parle, réservez un audit gratuit de 30 minutes : nous regarderons ensemble ce que vous pourriez gagner.</p>
               <div class="actions" style="justify-content:flex-start">
                 <a class="bouton or" href="/guide/immobilier/guide-agences-immobilieres-qyntiv.pdf" download>Télécharger le guide</a>
                 <a class="bouton" href="/sur-mesure/#projet">Réserver un audit</a>
@@ -146,7 +146,7 @@
       if (!prenom) { erreur(f.prenom, 'Merci d’indiquer votre prénom.'); bon = false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(courriel)) { erreur(f.courriel, 'Merci d’indiquer une adresse e-mail valide.'); bon = false; }
       const za = f.querySelector('.erreur-accord');
-      za.textContent = f.accord.checked ? '' : 'Merci d’accepter pour recevoir le guide.';
+      za.textContent = f.accord.checked ? '' : 'Merci d’accepter pour télécharger le guide.';
       if (!f.accord.checked) bon = false;
       if (!bon || f.botcheck.checked) return;
       const bouton = f.querySelector('button');
@@ -166,6 +166,9 @@
       f.hidden = true;
       ok.querySelector('[data-prenom]').textContent = prenom;
       ok.classList.add('visible');
+      // Lance le téléchargement aussitôt : le guide n'est pas envoyé par e-mail
+      const lien = ok.querySelector('a[download]');
+      if (lien) { try { lien.click(); } catch (err) {} }
     });
   })();
   </script>
