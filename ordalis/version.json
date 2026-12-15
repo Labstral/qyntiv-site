@@ -1,7 +1,7 @@
 {
-  "version": "0.3.7",
-  "url": "https://github.com/Labstral/ordalis-telechargements/releases/download/v0.3.7/Ordalis-0.3.7-setup.exe",
-  "size": 348716061,
-  "sha256": "14637ca022a2056f8f7b1250a6fb54f99f865a4e4e0bcec4b4e96c1e9aafdc9a",
-  "notes": "Rangement automatique « chaque jour » : Ordalis range dès que vous allumez votre PC le matin, une fois par jour, au lieu d'attendre 24 heures après le dernier passage. Même principe pour « chaque semaine » et « chaque mois ».\nLe journal d'Ordalis note chaque passage du rangement automatique, même quand il n'y a rien à ranger, avec la date du prochain passage.\nUn tableau (export bancaire, budget, fichier CSV ou Excel) n'est plus pris pour la facture d'une société parce que son nom figure sur une ligne.\nDoublons : Ordalis garde toujours l'original et met de côté la copie, et les dossiers « à trier », « vieux » ou « temp » ne reçoivent plus de fichiers."
+  "version": "0.3.8",
+  "url": "https://github.com/Labstral/ordalis-telechargements/releases/download/v0.3.8/Ordalis-0.3.8-setup.exe",
+  "size": 348634356,
+  "sha256": "4366320bad2f1c1280d5220b0344ca9660130998c18b1a3e48080e3c02c9aec7",
+  "notes": "Recherche : les boutons « Afficher » et « Ouvrir » d'un résultat ne clignotent plus au passage de la souris, et un seul clic suffit pour afficher le dossier."
 }
